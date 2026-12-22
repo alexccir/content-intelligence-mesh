@@ -62,6 +62,7 @@ class InsightRecord(BaseModel):
 class ContentAsset(BaseModel):
     crn_id: Optional[str] = None
     title: str = Field(..., min_length=3)
+    summary: str = Field(default="", description="Repurpose-ready executive summary, proof points, and hooks.")
     asset_type: str = Field(..., description="e.g., technical_deep_dive, architecture_guide, benchmark")
     use_case: UseCase
     buyer_trigger: BuyerTrigger

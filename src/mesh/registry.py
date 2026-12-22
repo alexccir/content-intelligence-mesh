@@ -51,6 +51,7 @@ class ContentRegistry:
                 CREATE TABLE IF NOT EXISTS assets (
                     crn_id TEXT PRIMARY KEY,
                     title TEXT NOT NULL,
+                    summary TEXT NOT NULL DEFAULT '',
                     asset_type TEXT NOT NULL,
                     use_case TEXT NOT NULL,
                     buyer_trigger TEXT NOT NULL,
@@ -119,13 +120,14 @@ class ContentRegistry:
             conn.execute(
                 """
                 INSERT INTO assets (
-                    crn_id, title, asset_type, use_case, buyer_trigger,
+                    crn_id, title, summary, asset_type, use_case, buyer_trigger,
                     persona, buyer_emotion, status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     asset.crn_id,
                     asset.title,
+                    asset.summary,
                     asset.asset_type,
                     asset.use_case.value,
                     asset.buyer_trigger.value,
@@ -149,6 +151,7 @@ class ContentRegistry:
             return ContentAsset(
                 crn_id=row["crn_id"],
                 title=row["title"],
+                summary=row["summary"],
                 asset_type=row["asset_type"],
                 use_case=UseCase(row["use_case"]),
                 buyer_trigger=BuyerTrigger(row["buyer_trigger"]),
