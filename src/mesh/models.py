@@ -5,13 +5,11 @@ from enum import Enum
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
-
 class UseCase(str, Enum):
     LOW_LATENCY_INGESTION = "low_latency_ingestion"
     HISTORICAL_BACKTESTING = "historical_backtesting"
     COMPLIANCE_AUDIT = "compliance_audit"
     COST_OPTIMIZATION = "cost_optimization"
-
 
 class BuyerTrigger(str, Enum):
     MARGIN_PROTECTION = "margin_protection"
@@ -30,13 +28,24 @@ class BuyerTrigger(str, Enum):
     SCALABILITY_HEADROOM = "scalability_headroom"
     EXECUTIVE_VISIBILITY = "executive_visibility"
 
+class BuyingPersona(str, Enum):
+    QUANT_OR_STAFF_ENG = "quant_or_staff_engineer"
+    VP_ENGINEERING_CTO = "vp_engineering_cto"
+    CFO_FINOPS = "cfo_finops"
+    COMPLIANCE_SECURITY = "compliance_security"
+
+class BuyerEmotion(str, Enum):
+    OUTAGE_ANXIETY = "outage_anxiety"
+    TOOL_SPRAWL_FATIGUE = "tool_sprawl_fatigue"
+    MARGIN_PRESSURE = "margin_pressure"
+    AUDIT_DEFENSIVENESS = "audit_defensiveness"
+    VELOCITY_FRUSTRATION = "velocity_frustration"
 
 class AssetStatus(str, Enum):
     IDEA = "idea"
     DRAFTING = "drafting"
     REVIEW = "review"
     PUBLISHED = "published"
-
 
 class InsightRecord(BaseModel):
     insight_id: Optional[str] = None
@@ -45,9 +54,10 @@ class InsightRecord(BaseModel):
     core_pain: str = Field(..., min_length=5)
     use_case: UseCase
     buyer_trigger: BuyerTrigger
+    persona: BuyingPersona = BuyingPersona.QUANT_OR_STAFF_ENG
+    buyer_emotion: BuyerEmotion = BuyerEmotion.VELOCITY_FRUSTRATION
     confidence_score: float = Field(default=0.85, ge=0.0, le=1.0)
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-
 
 class ContentAsset(BaseModel):
     crn_id: Optional[str] = None
@@ -55,10 +65,11 @@ class ContentAsset(BaseModel):
     asset_type: str = Field(..., description="e.g., technical_deep_dive, architecture_guide, benchmark")
     use_case: UseCase
     buyer_trigger: BuyerTrigger
+    persona: BuyingPersona = BuyingPersona.QUANT_OR_STAFF_ENG
+    buyer_emotion: BuyerEmotion = BuyerEmotion.VELOCITY_FRUSTRATION
     status: AssetStatus = AssetStatus.IDEA
     linked_insight_ids: List[str] = Field(default_factory=list)
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-
 
 class AuditReceipt(BaseModel):
     receipt_id: Optional[str] = None

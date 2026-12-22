@@ -4,8 +4,15 @@ import sqlite3
 from pathlib import Path
 from typing import List, Optional
 
-from mesh.models import AssetStatus, BuyerTrigger, ContentAsset, InsightRecord, UseCase
-
+from mesh.models import (
+    AssetStatus,
+    BuyerEmotion,
+    BuyerTrigger,
+    BuyingPersona,
+    ContentAsset,
+    InsightRecord,
+    UseCase,
+)
 
 class ContentRegistry:
     def __init__(self, db_path: str | Path = "data/mesh.db") -> None:
@@ -35,6 +42,8 @@ class ContentRegistry:
                     core_pain TEXT NOT NULL,
                     use_case TEXT NOT NULL,
                     buyer_trigger TEXT NOT NULL,
+                    persona TEXT NOT NULL,
+                    buyer_emotion TEXT NOT NULL,
                     confidence_score REAL NOT NULL,
                     created_at TEXT NOT NULL
                 );
@@ -45,6 +54,8 @@ class ContentRegistry:
                     asset_type TEXT NOT NULL,
                     use_case TEXT NOT NULL,
                     buyer_trigger TEXT NOT NULL,
+                    persona TEXT NOT NULL,
+                    buyer_emotion TEXT NOT NULL,
                     status TEXT NOT NULL,
                     created_at TEXT NOT NULL
                 );
@@ -83,8 +94,8 @@ class ContentRegistry:
                 """
                 INSERT INTO insights (
                     insight_id, source_type, raw_quote, core_pain,
-                    use_case, buyer_trigger, confidence_score, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                    use_case, buyer_trigger, persona, buyer_emotion, confidence_score, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     insight.insight_id,
@@ -93,6 +104,8 @@ class ContentRegistry:
                     insight.core_pain,
                     insight.use_case.value,
                     insight.buyer_trigger.value,
+                    insight.persona.value,
+                    insight.buyer_emotion.value,
                     insight.confidence_score,
                     insight.created_at,
                 ),
@@ -106,8 +119,9 @@ class ContentRegistry:
             conn.execute(
                 """
                 INSERT INTO assets (
-                    crn_id, title, asset_type, use_case, buyer_trigger, status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?);
+                    crn_id, title, asset_type, use_case, buyer_trigger,
+                    persona, buyer_emotion, status, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     asset.crn_id,
@@ -115,6 +129,8 @@ class ContentRegistry:
                     asset.asset_type,
                     asset.use_case.value,
                     asset.buyer_trigger.value,
+                    asset.persona.value,
+                    asset.buyer_emotion.value,
                     asset.status.value,
                     asset.created_at,
                 ),
@@ -136,6 +152,8 @@ class ContentRegistry:
                 asset_type=row["asset_type"],
                 use_case=UseCase(row["use_case"]),
                 buyer_trigger=BuyerTrigger(row["buyer_trigger"]),
+                persona=BuyingPersona(row["persona"]),
+                buyer_emotion=BuyerEmotion(row["buyer_emotion"]),
                 status=AssetStatus(row["status"]),
                 linked_insight_ids=[r["insight_id"] for r in links],
                 created_at=row["created_at"],
