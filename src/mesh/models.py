@@ -50,7 +50,7 @@ class InsightRecord(BaseModel):
 
 
 class ContentAsset(BaseModel):
-    con_id: Optional[str] = None
+    crn_id: Optional[str] = None
     title: str = Field(..., min_length=3)
     asset_type: str = Field(..., description="e.g., technical_deep_dive, architecture_guide, benchmark")
     use_case: UseCase
@@ -62,7 +62,7 @@ class ContentAsset(BaseModel):
 
 class AuditReceipt(BaseModel):
     receipt_id: Optional[str] = None
-    con_id: str
+    crn_id: str
     insight_id: str
     action: str = Field(..., description="e.g., cited_in_draft, shaped_thesis, validated_claim")
     operator: str = Field(default="human_conductor")

@@ -50,7 +50,7 @@ def create_content_asset(
     buyer_trigger: str,
     status: str = "idea",
 ) -> str:
-    """Create a new atomic CON-ID content asset in the registry."""
+    """Create a new atomic CRN-ID content asset in the registry."""
     reg, _, _ = _services()
     asset = reg.create_asset(
         ContentAsset(
@@ -65,13 +65,13 @@ def create_content_asset(
 
 
 @mcp.tool()
-def get_asset_lineage(con_id: str) -> Dict[str, Any]:
+def get_asset_lineage(crn_id: str) -> Dict[str, Any]:
     """Retrieve a content asset and its full deterministic audit receipt lineage."""
     reg, _, ledger = _services()
-    asset = reg.get_asset(con_id)
+    asset = reg.get_asset(crn_id)
     if not asset:
-        return {"error": f"Asset {con_id} not found"}
-    receipts = [r.model_dump() for r in ledger.lineage_for_asset(con_id)]
+        return {"error": f"Asset {crn_id} not found"}
+    receipts = [r.model_dump() for r in ledger.lineage_for_asset(crn_id)]
     return {"asset": asset.model_dump(), "receipts": receipts}
 
 

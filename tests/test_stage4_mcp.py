@@ -32,18 +32,18 @@ def test_mcp_tools_end_to_end(tmp_path, monkeypatch):
         status="drafting",
     )
     created = json.loads(created_raw)
-    assert created["con_id"] == "CON-001"
+    assert created["crn_id"] == "CRN-001"
 
     ledger.record(
         AuditReceipt(
-            con_id="CON-001",
+            crn_id="CRN-001",
             insight_id=ins.insight_id,
             action="shaped_thesis",
             notes="Verified via MCP tool test.",
         )
     )
 
-    lineage = get_asset_lineage("CON-001")
-    assert lineage["asset"]["con_id"] == "CON-001"
+    lineage = get_asset_lineage("CRN-001")
+    assert lineage["asset"]["crn_id"] == "CRN-001"
     assert len(lineage["receipts"]) == 1
     assert matrix_summary()["high_priority_blind_spots"] == 0

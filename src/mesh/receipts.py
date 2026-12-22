@@ -16,12 +16,12 @@ class ReceiptLedger:
             conn.execute(
                 """
                 INSERT INTO audit_receipts (
-                    receipt_id, con_id, insight_id, action, operator, notes, recorded_at
+                    receipt_id, crn_id, insight_id, action, operator, notes, recorded_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     receipt.receipt_id,
-                    receipt.con_id,
+                    receipt.crn_id,
                     receipt.insight_id,
                     receipt.action,
                     receipt.operator,
@@ -31,16 +31,16 @@ class ReceiptLedger:
             )
         return receipt
 
-    def lineage_for_asset(self, con_id: str) -> List[AuditReceipt]:
+    def lineage_for_asset(self, crn_id: str) -> List[AuditReceipt]:
         with self.registry._connect() as conn:
             rows = conn.execute(
-                "SELECT * FROM audit_receipts WHERE con_id = ? ORDER BY receipt_id;",
-                (con_id,),
+                "SELECT * FROM audit_receipts WHERE crn_id = ? ORDER BY receipt_id;",
+                (crn_id,),
             ).fetchall()
         return [
             AuditReceipt(
                 receipt_id=r["receipt_id"],
-                con_id=r["con_id"],
+                crn_id=r["crn_id"],
                 insight_id=r["insight_id"],
                 action=r["action"],
                 operator=r["operator"],

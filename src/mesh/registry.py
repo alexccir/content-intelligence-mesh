@@ -40,7 +40,7 @@ class ContentRegistry:
                 );
 
                 CREATE TABLE IF NOT EXISTS assets (
-                    con_id TEXT PRIMARY KEY,
+                    crn_id TEXT PRIMARY KEY,
                     title TEXT NOT NULL,
                     asset_type TEXT NOT NULL,
                     use_case TEXT NOT NULL,
@@ -51,13 +51,13 @@ class ContentRegistry:
 
                 CREATE TABLE IF NOT EXISTS audit_receipts (
                     receipt_id TEXT PRIMARY KEY,
-                    con_id TEXT NOT NULL,
+                    crn_id TEXT NOT NULL,
                     insight_id TEXT NOT NULL,
                     action TEXT NOT NULL,
                     operator TEXT NOT NULL,
                     notes TEXT NOT NULL,
                     recorded_at TEXT NOT NULL,
-                    FOREIGN KEY (con_id) REFERENCES assets(con_id),
+                    FOREIGN KEY (crn_id) REFERENCES assets(crn_id),
                     FOREIGN KEY (insight_id) REFERENCES insights(insight_id)
                 );
                 """
@@ -101,16 +101,16 @@ class ContentRegistry:
 
     def create_asset(self, asset: ContentAsset) -> ContentAsset:
         with self._connect() as conn:
-            new_id = self._next_id(conn, "CON")
-            asset.con_id = new_id
+            new_id = self._next_id(conn, "CRN")
+            asset.crn_id = new_id
             conn.execute(
                 """
                 INSERT INTO assets (
-                    con_id, title, asset_type, use_case, buyer_trigger, status, created_at
+                    crn_id, title, asset_type, use_case, buyer_trigger, status, created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
-                    asset.con_id,
+                    asset.crn_id,
                     asset.title,
                     asset.asset_type,
                     asset.use_case.value,
@@ -121,17 +121,17 @@ class ContentRegistry:
             )
         return asset
 
-    def get_asset(self, con_id: str) -> Optional[ContentAsset]:
+    def get_asset(self, crn_id: str) -> Optional[ContentAsset]:
         with self._connect() as conn:
-            row = conn.execute("SELECT * FROM assets WHERE con_id = ?;", (con_id,)).fetchone()
+            row = conn.execute("SELECT * FROM assets WHERE crn_id = ?;", (crn_id,)).fetchone()
             if not row:
                 return None
             links = conn.execute(
-                "SELECT DISTINCT insight_id FROM audit_receipts WHERE con_id = ? ORDER BY insight_id;",
-                (con_id,),
+                "SELECT DISTINCT insight_id FROM audit_receipts WHERE crn_id = ? ORDER BY insight_id;",
+                (crn_id,),
             ).fetchall()
             return ContentAsset(
-                con_id=row["con_id"],
+                crn_id=row["crn_id"],
                 title=row["title"],
                 asset_type=row["asset_type"],
                 use_case=UseCase(row["use_case"]),
@@ -143,5 +143,5 @@ class ContentRegistry:
 
     def list_assets(self) -> List[ContentAsset]:
         with self._connect() as conn:
-            rows = conn.execute("SELECT con_id FROM assets ORDER BY con_id;").fetchall()
-        return [asset for r in rows if (asset := self.get_asset(r["con_id"])) is not None]
+            rows = conn.execute("SELECT crn_id FROM assets ORDER BY crn_id;").fetchall()
+        return [asset for r in rows if (asset := self.get_asset(r["crn_id"])) is not None]
