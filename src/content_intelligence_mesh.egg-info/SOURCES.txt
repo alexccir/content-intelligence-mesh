@@ -1,6 +1,0 @@
-pyproject.toml
-src/content_intelligence_mesh.egg-info/PKG-INFO
-src/content_intelligence_mesh.egg-info/SOURCES.txt
-src/content_intelligence_mesh.egg-info/dependency_links.txt
-src/content_intelligence_mesh.egg-info/requires.txt
-src/content_intelligence_mesh.egg-info/top_level.txt
