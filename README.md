@@ -34,6 +34,30 @@ This repository is built on the opposite premise:
                                           └──▶ 07. Rubric Arena & Voice DNA (arena.py + dashboard.py)
 ```
 
+
+---
+
+## The 4-Repo Content Engineering Ecosystem
+
+`content-intelligence-mesh` serves as the **core system of record** within a four-part, MCP-connected Content Engineering architecture designed to eliminate content waste and cross-team duplication:
+
+```text
+  01. mesh-signal-hub             ──▶  Plug-and-play MCP connectors (Gong calls, HubSpot, social
+      (Evidence & Question Box)        listening) mining what prospects ask—and what they don't.
+                 │
+                 ▼
+  02. content-intelligence-mesh   ──▶  [THIS REPO] Atomic CRN registry, 60-angle buyer matrix,
+      (Core System of Record)          audit receipts, MCP v2 server & adversarial rubric arena.
+                 │
+                 ▼
+  03. content-repurpose-foundry   ──▶  The "Christmas Dinner" 360° engine: carves flagship CRNs into
+      (360° Voice & Derivatives)       LinkedIn carousels, CFO ROI briefs & battlecards via Voice DNA.
+                 │
+                 ▼
+  04. mesh-slack-mastermind       ──▶  Company-wide Slack front door for Sales, PMM, Execs & Content
+      (GTM Triage & Distribution)      to query live proof and trigger repurposing in seconds.
+```
+
 ---
 
 ## The 7 Layers (1-to-1 Code & Control Room Mapping)
