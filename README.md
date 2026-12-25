@@ -6,9 +6,9 @@
 
 ## Philosophy: The Conductor, Not the Autopilot
 
-Most AI content tooling fails for a simple reason: **AI does not create editorial taste—it only multiplies the judgment already in the room.**
+Most AI content tooling fails for a simple reason: **AI doesn't create editorial taste, it only multiplies the judgment already in the room.**
 
-If a team thinks editorial strategy means copying competitor listicles and stuffing keywords, LLMs simply let them ship unreadable slop ten times faster—and sycophantic models will cheer them on while they do it.
+If a team thinks editorial strategy means copying competitor listicles and stuffing keywords, LLMs just let them ship unreadable slop ten times faster—and sycophantic models will cheer them on while they do it.
 
 This repository is built on the opposite premise:
 1. **The "Unplug the AI" Litmus Test:** If you turned off every LLM, MCP server, and Python script tomorrow, a senior strategist should still be able to execute the strategy manually—at 20% of the speed, with 100% of the rigor. Automation exists so **one senior strategist can conduct the entire orchestra** across dozens of technical buyer angles without losing voice or truth.
